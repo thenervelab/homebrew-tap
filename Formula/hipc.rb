@@ -2,27 +2,28 @@
 class Hipc < Formula
   desc "Control plane for the Hippius console, for agents and people"
   homepage "https://github.com/thenervelab/hippius-cli"
+  version "0.19.1"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_arm do
-      url "https://github.com/thenervelab/hippius-cli/releases/download/v0.18.0/hipc-aarch64-apple-darwin.tar.gz"
-      sha256 "aa94f12c78cd1b7a1fe856b5f57ff600c7f703325947735e481ce9f56e2564c8"
+      url "https://github.com/thenervelab/hippius-cli/releases/download/v0.19.1/hipc-aarch64-apple-darwin.tar.gz"
+      sha256 "dc5acd1c8ac34953b7ea2975b09d280365b6b1377635f3eaf8df688bf0e047f6"
     end
     on_intel do
-      url "https://github.com/thenervelab/hippius-cli/releases/download/v0.18.0/hipc-x86_64-apple-darwin.tar.gz"
-      sha256 "d49438e1c2289ce75e6a55c03d90292e6b74800839f66cbd3a2b676a1a539bd9"
+      url "https://github.com/thenervelab/hippius-cli/releases/download/v0.19.1/hipc-x86_64-apple-darwin.tar.gz"
+      sha256 "0d1927a62ba939a395eebdf1a6392decc26cee3da143895ca1d89bf02c0ec468"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/thenervelab/hippius-cli/releases/download/v0.18.0/hipc-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "28a68a75a6febd69f94e9dbf07b14c744fef374ea61f8f2d7eff20c95ec94126"
+      url "https://github.com/thenervelab/hippius-cli/releases/download/v0.19.1/hipc-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "6208b48eef7a30803e8d5359de782300cace96ecaf90649f9bc4d32b35671d8d"
     end
     on_intel do
-      url "https://github.com/thenervelab/hippius-cli/releases/download/v0.18.0/hipc-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "9f495d7af8b180af139cbe59db3a844aa601b96e26cad7aad3665eb5f85befb4"
+      url "https://github.com/thenervelab/hippius-cli/releases/download/v0.19.1/hipc-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "667c9220b1847d5c68d79e268fe2d8a77ef9b79c8a465f8ab8dc9ebb765bddbe"
     end
   end
 
