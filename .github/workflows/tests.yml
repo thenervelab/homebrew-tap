@@ -12,28 +12,18 @@ jobs:
     steps:
       - name: Set up Homebrew
         id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@master
-
-      - name: Cache Homebrew Bundler RubyGems
-        id: cache
-        uses: actions/cache@v3
-        with:
-          path: ${{ steps.set-up-homebrew.outputs.gems-path }}
-          key: ${{ runner.os }}-rubygems-${{ steps.set-up-homebrew.outputs.gems-hash }}
-          restore-keys: ${{ runner.os }}-rubygems-
-
-      - name: Install Homebrew Bundler RubyGems
-        if: steps.cache.outputs.cache-hit != 'true'
-        run: brew install-bundler-gems
+        uses: Homebrew/actions/setup-homebrew@main
 
       - name: Check out tap
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           path: homebrew-tap
           persist-credentials: false
 
       - name: Run brew test-bot
         run: |
-          mkdir -p "$(dirname $(brew --repository ${{github.repository}}))"
-          ln -s "$GITHUB_WORKSPACE/homebrew-tap" "$(brew --repository ${{github.repository}})"
-          brew test-bot
+          TAP_DIR="$(brew --repository "${{ github.repository }}")"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          ln -sfn "$GITHUB_WORKSPACE/homebrew-tap" "$TAP_DIR"
+          brew test-bot --only-tap-syntax
+          brew test-bot --only-formulae
