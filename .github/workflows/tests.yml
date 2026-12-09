@@ -3,37 +3,32 @@ on:
   push:
     branches:
       - main
-      - master
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   test-bot:
     runs-on: macos-latest
     steps:
+      # setup-homebrew checks this tap out into Homebrew's Taps directory itself.
       - name: Set up Homebrew
         id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@master
+        uses: Homebrew/actions/setup-homebrew@b5774e604ae5b43db5b6eb59a831cb604f1ce660  # main, 2026-12-04
 
       - name: Cache Homebrew Bundler RubyGems
-        id: cache
-        uses: actions/cache@v3
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: ${{ steps.set-up-homebrew.outputs.gems-path }}
           key: ${{ runner.os }}-rubygems-${{ steps.set-up-homebrew.outputs.gems-hash }}
           restore-keys: ${{ runner.os }}-rubygems-
 
-      - name: Install Homebrew Bundler RubyGems
-        if: steps.cache.outputs.cache-hit != 'true'
-        run: brew install-bundler-gems
+      - run: brew test-bot --only-cleanup-before
 
-      - name: Check out tap
-        uses: actions/checkout@v3
-        with:
-          path: homebrew-tap
-          persist-credentials: false
+      - run: brew test-bot --only-setup
 
-      - name: Run brew test-bot
-        run: |
-          mkdir -p "$(dirname $(brew --repository ${{github.repository}}))"
-          ln -s "$GITHUB_WORKSPACE/homebrew-tap" "$(brew --repository ${{github.repository}})"
-          brew test-bot
+      - run: brew test-bot --only-tap-syntax
+
+      - run: brew test-bot --only-formulae
+        if: github.event_name == 'pull_request'
