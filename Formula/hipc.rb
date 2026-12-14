@@ -6,23 +6,23 @@ class Hipc < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/thenervelab/hippius-cli/releases/download/v0.25.1/hipc-aarch64-apple-darwin.tar.gz"
-      sha256 "cb6611065a8e2d403ff6a2054041cb0ef1af4951ae2265b439537055b1c6a378"
+      url "https://github.com/thenervelab/hippius-cli/releases/download/v0.26.0/hipc-aarch64-apple-darwin.tar.gz"
+      sha256 "dcfff91665c1b8461720f82864f997559eb46bb7434462855bba706fee8e28d8"
     end
     on_intel do
-      url "https://github.com/thenervelab/hippius-cli/releases/download/v0.25.1/hipc-x86_64-apple-darwin.tar.gz"
-      sha256 "39e129905ad4fa5b4336a8e7de6499af82090d0001955b2fea7e8b60dfd8f027"
+      url "https://github.com/thenervelab/hippius-cli/releases/download/v0.26.0/hipc-x86_64-apple-darwin.tar.gz"
+      sha256 "afb90b326183d97baa67fb9dda68e38ca44be837d9b01965727fe519e55cabce"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/thenervelab/hippius-cli/releases/download/v0.25.1/hipc-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "276e1e853bc0e933959a81a65fe573886c32e33f393ff1a99a45b2e8f1849d80"
+      url "https://github.com/thenervelab/hippius-cli/releases/download/v0.26.0/hipc-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "5f777138188ca34098be4319d5c6afdc1f88ecc4791808630b592a984205b360"
     end
     on_intel do
-      url "https://github.com/thenervelab/hippius-cli/releases/download/v0.25.1/hipc-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "d0b1a3b191de9f0d57ea47926180e66e89cb9bc60e030bf8d8aa5beee826e1e7"
+      url "https://github.com/thenervelab/hippius-cli/releases/download/v0.26.0/hipc-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "35d472db9bec28155048269b6814f4db53cd4953d9ce679baca0802410bcaf6c"
     end
   end
 
